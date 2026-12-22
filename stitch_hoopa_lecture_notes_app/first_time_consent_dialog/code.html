@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First-Time Consent Dialog — Hoopa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warning': '#855300',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3D6',
+        'on-warning-container': '#5C3800',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E0F4E4',
+        'on-success-container': '#0D4D20',
+        'light-primary': '#141E6B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E0E2FF',
+        'light-on-primary-container': '#141E6B',
+        'light-secondary': '#00696B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D2F2F2',
+        'light-on-secondary-container': '#004F51',
+        'light-tertiary': '#431E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFE8D6',
+        'light-on-tertiary-container': '#4F2500',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1B1B20',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E8E4DB',
+        'light-surface-bright': '#FAF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EB',
+        'light-surface-container': '#EFECE4',
+        'light-surface-container-high': '#E8E4DB',
+        'light-surface-container-highest': '#E0DCD2',
+        'light-on-surface': '#1B1B20',
+        'light-surface-variant': '#E6E3DC',
+        'light-on-surface-variant': '#49474F',
+        'light-outline': '#76747D',
+        'light-outline-variant': '#D5D1C8',
+        'light-inverse-surface': '#303035',
+        'light-inverse-on-surface': '#F2EFF7',
+        'light-inverse-primary': '#BDC2FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#BDC2FF',
+        'dark-on-primary': '#1E2774',
+        'dark-primary-container': '#2D3682',
+        'dark-on-primary-container': '#DFE0FF',
+        'dark-secondary': '#72D6D8',
+        'dark-on-secondary': '#003738',
+        'dark-secondary-container': '#004F51',
+        'dark-on-secondary-container': '#8FF3F4',
+        'dark-tertiary': '#FFB784',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#643000',
+        'dark-on-tertiary-container': '#FFDCC6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131318',
+        'dark-on-background': '#E4E1E9',
+        'dark-surface': '#131318',
+        'dark-surface-dim': '#131318',
+        'dark-surface-bright': '#39393E',
+        'dark-surface-container-lowest': '#0D0E13',
+        'dark-surface-container-low': '#1B1B20',
+        'dark-surface-container': '#1F1F24',
+        'dark-surface-container-high': '#29292F',
+        'dark-surface-container-highest': '#34343A',
+        'dark-on-surface': '#E4E1E9',
+        'dark-surface-variant': '#464651',
+        'dark-on-surface-variant': '#C6C5D3',
+        'dark-outline': '#908F9C',
+        'dark-outline-variant': '#464651',
+        'dark-inverse-surface': '#E4E1E9',
+        'dark-inverse-on-surface': '#303035',
+        'dark-inverse-primary': '#4E58A5',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans"', 'sans-serif'],
+        'headline': ['"Noto Sans"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Telugu:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;600&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body, .font-body, .font-headline, .font-title, .font-label, .font-display { font-family: 'Noto Sans', 'Noto Sans Telugu', 'Noto Sans Devanagari', sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Underlying Record Screen (dimmed context) -->
+    <div aria-hidden="true" class="flex-1 flex flex-col pb-24 opacity-40 pointer-events-none select-none">
+      <header class="bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between">
+        <span class="font-headline text-headline-md text-light-on-surface">Record Lecture</span>
+      </header>
+      <div class="flex-1 px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+        <div class="h-12 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md flex items-center">
+          <span class="font-body text-body-md text-light-on-surface">Data Structures</span>
+        </div>
+        <div class="flex-1 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col items-center justify-center gap-gutter-md">
+          <span class="font-mono text-mono-lg text-light-on-surface tabular-nums">00:00:00</span>
+          <div class="w-24 h-24 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-display-lg">mic</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrim + Centered Material 3 Consent Dialog -->
+    <div class="fixed inset-0 z-40 max-w-[390px] mx-auto bg-light-scrim/50 flex items-center justify-center p-page-margin">
+      <div role="dialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-desc" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="w-full rounded-2xl bg-light-surface-container-lowest text-light-on-surface p-gutter-lg shadow-xl border border-light-outline-variant flex flex-col gap-gutter-md">
+        <header class="flex items-start gap-gutter-sm">
+          <span class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 id="consent-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">Confirm you have permission to record this lecture</h1>
+            <p id="consent-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Your university or instructor may require permission before recording class audio. Recordings stay private to your device.</p>
+          </div>
+        </header>
+
+        <label class="flex items-start gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant cursor-pointer min-h-[56px]">
+          <input type="checkbox" checked class="mt-0.5 w-5 h-5 rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">I confirm I have permission from my instructor or institution to record this lecture.</span>
+        </label>
+
+        <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <!-- COMPONENT: button-tertiary -->
+          <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-transparent text-light-primary hover:bg-light-primary-container active:scale-95 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+          </button>
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Continue</span>
+          </button>
+        </footer>
+      </div>
+    </div>
+
+  </div>
+
+
+</body></html>
